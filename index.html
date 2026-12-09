@@ -11,120 +11,77 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-
-  <!-- Стили для нового модального окна -->
   <style>
-    .custom-modal-backdrop {
+    /* Базові стилі для нового модального вікна */
+    .info-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(23, 23, 23, 0.65);
-      backdrop-filter: blur(4px);
+      background: rgba(17, 17, 17, 0.65);
       opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
-      z-index: 1100;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 998;
     }
-    .custom-modal-backdrop.open {
+    .info-modal-backdrop.open {
       opacity: 1;
-      visibility: visible;
+      pointer-events: auto;
     }
-    .custom-modal {
+    .info-modal {
       position: fixed;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -46%) scale(0.96);
-      width: min(540px, calc(100% - 32px));
+      width: min(500px, calc(100vw - 32px));
       background: #f5f1f0;
       color: #171717;
       border: 2px solid #171717;
-      border-radius: 16px;
-      padding: 32px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      padding: 28px;
       opacity: 0;
-      visibility: hidden;
-      transition: all 0.25s ease;
-      z-index: 1101;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 999;
     }
-    .custom-modal.open {
+    .info-modal.open {
       opacity: 1;
-      visibility: visible;
+      pointer-events: auto;
       transform: translate(-50%, -50%) scale(1);
     }
-    .custom-modal-close {
+    .info-modal-close {
       position: absolute;
       top: 16px;
-      right: 16px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1.5px solid #171717;
-      background: transparent;
-      font-size: 22px;
-      line-height: 1;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: background 0.2s, color 0.2s;
-    }
-    .custom-modal-close:hover {
-      background: #171717;
-      color: #f5f1f0;
-    }
-    .custom-modal h2 {
-      font-family: 'Archivo Black', sans-serif;
-      font-size: clamp(24px, 4vw, 32px);
-      line-height: 1.05;
-      margin: 8px 0 12px;
-      text-transform: uppercase;
-    }
-    .custom-modal p {
-      font-size: 15px;
-      line-height: 1.5;
-      opacity: 0.85;
-      margin-bottom: 20px;
-    }
-    .size-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 20px;
-      font-size: 14px;
-      background: #fff;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1.5px solid #171717;
-    }
-    .size-table th,
-    .size-table td {
-      padding: 10px 12px;
-      text-align: center;
-      border-bottom: 1px solid rgba(23, 23, 23, 0.12);
-    }
-    .size-table th {
-      background: #29383b;
-      color: #f5f1f0;
-      font-weight: 700;
-      text-transform: uppercase;
-      font-size: 12px;
-      letter-spacing: 0.05em;
-    }
-    .size-table tr:last-child td {
-      border-bottom: none;
-    }
-    .size-guide-trigger {
+      right: 18px;
       background: none;
       border: none;
-      padding: 0;
-      font: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: underline;
+      font-size: 28px;
+      line-height: 1;
       cursor: pointer;
-      color: #29383b;
-      margin-bottom: 12px;
-      display: inline-block;
+      color: inherit;
     }
-    .size-guide-trigger:hover {
-      color: #f0102a;
+    .info-modal h3 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 24px;
+      margin: 8px 0 14px;
+      text-transform: uppercase;
+    }
+    .info-modal-body {
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .info-modal-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+    .info-modal-table th,
+    .info-modal-table td {
+      border: 1px solid rgba(23, 23, 23, 0.25);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .info-modal-table th {
+      background: rgba(23, 23, 23, 0.06);
+      font-weight: 700;
     }
   </style>
 </head>
@@ -173,46 +130,4 @@
       </div>
     </section>
 
-    <div class="ticker" aria-label="Brand statement">
-      <div class="ticker-track">
-        <span>WEAR YOUR IMAGINATION <b>✳</b> NOT MADE TO BLEND IN <b>✳</b> DRESS OUTSIDE THE LINES <b>✳</b> ODD FORM CLUB <b>✳</b></span>
-        <span>WEAR YOUR IMAGINATION <b>✳</b> NOT MADE TO BLEND IN <b>✳</b> DRESS OUTSIDE THE LINES <b>✳</b> ODD FORM CLUB <b>✳</b></span>
-      </div>
-    </div>
-
-    <section class="section products-section page" id="shop">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">The current obsession</span>
-          <h2 class="display">FIND YOUR<br>FORM<span style="color:var(--red)">.</span></h2>
-        </div>
-        <p>One good shirt can change the whole mood. Meet the pieces made to be noticed.</p>
-      </div>
-      <div class="shop-toolbar">
-        <div class="filters">
-          <select class="filter-select" id="colorFilter" aria-label="Filter by color">
-            <option value="">All colors</option>
-            <option value="Red">Red</option><option value="Blue">Blue</option><option value="Pink">Pink</option>
-            <option value="Black">Black</option><option value="Green">Green</option><option value="Lavender">Lavender</option>
-            <option value="Cream">Cream</option>
-          </select>
-          <select class="filter-select" id="printFilter" aria-label="Filter by print">
-            <option value="">All prints</option>
-            <option value="Graphic">Graphic</option><option value="Floral">Floral</option><option value="Abstract">Abstract</option>
-            <option value="Illustration">Illustration</option><option value="Pattern">Pattern</option>
-          </select>
-          <select class="filter-select" id="sortFilter" aria-label="Sort products">
-            <option value="featured">Featured</option>
-            <option value="newest">Newest first</option>
-            <option value="low">Price: low to high</option>
-            <option value="high">Price: high to low</option>
-          </select>
-        </div>
-        <div class="search-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-          <input class="search-input" id="searchInput" type="search" placeholder="Search the collection..." aria-label="Search the collection">
-        </div>
-        <span class="result-count" id="resultCount">10 pieces</span>
-      </div>
-      <div class="product-grid" id="productGrid"></div>
-      <div class="no-results" id="noResults"><strong>NOTHING HERE. YET.</strong>Try
+    <div class="ticker" aria-
