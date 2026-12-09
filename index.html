@@ -230,4 +230,259 @@
 
     const patternMarkup = {
       cherry: `<g fill="#f9d9e9"><circle cx="142" cy="154" r="12"/><circle cx="205" cy="220" r="10"/><circle cx="290" cy="155" r="12"/><circle cx="350" cy="240" r="10"/></g><g fill="none" stroke="#f9d9e9" stroke-width="5" stroke-linecap="round"><path d="M142 154q25 -48 44 -45q-2 28 19 42M290 155q20 -40 42 -39q-3 26 18 38"/></g><g fill="#f9d9e9"><path d="M178 105q-22 -25 -34 -3q14 19 34 3M335 116q-5 -28 21 -25q7 20 -21 25"/></g>`,
-      waves: `<g fill="none" stroke="#f5b9dc" stroke-width="10" stroke-linecap="round"><path d="M85 130q45 -55 90 0t90 0t90 0"/><path d="M75 205q45 -55 90 0t90 0t90 0"/><path d="M85 280q45 -55 90 0t9
+      waves: `<g fill="none" stroke="#f5b9dc" stroke-width="10" stroke-linecap="round"><path d="M85 130q45 -55 90 0t90 0t90 0"/><path d="M75 205q45 -55 90 0t90 0t90 0"/><path d="M85 280q45 -55 90 0t90 0t90 0"/></g><g fill="#f0102a"><circle cx="155" cy="170" r="9"/><circle cx="290" cy="245" r="9"/></g>`,
+      orbit: `<g fill="none" stroke="#f0102a" stroke-width="9"><circle cx="160" cy="160" r="55"/><circle cx="310" cy="255" r="38"/><ellipse cx="235" cy="200" rx="145" ry="62" transform="rotate(-28 235 200)"/></g><g fill="#f0102a"><circle cx="350" cy="115" r="13"/><circle cx="105" cy="275" r="10"/></g>`,
+      checker: `<defs><pattern id="check" width="54" height="54" patternUnits="userSpaceOnUse"><rect width="27" height="27" fill="#f5f1f0"/><rect x="27" y="27" width="27" height="27" fill="#f5f1f0"/></pattern></defs><path d="M90 105h290v215H90z" fill="url(#check)"/><g fill="#f0102a"><circle cx="115" cy="130" r="8"/><circle cx="345" cy="290" r="8"/></g>`,
+      garden: `<g fill="#f5b9dc"><path d="M160 300q-85 -90 -5 -170q55 75 5 170M275 295q-30 -120 65 -165q20 105 -65 165M220 165q-60 -65 -15 -115q55 55 15 115"/></g><g fill="#f0102a"><circle cx="160" cy="125" r="22"/><circle cx="290" cy="205" r="17"/><circle cx="220" cy="275" r="13"/></g><g stroke="#f5f1f0" stroke-width="7" fill="none"><path d="M160 300q-10 -85 65 -135M275 295q-20 -60 -55 -85"/></g>`,
+      bloom: `<g fill="#f5f1f0"><path d="M220 180q-70 -90 -90 -10q25 45 90 10M220 180q55 -100 95 -30q-10 55 -95 30M220 180q100 20 70 75q-50 10 -70 -75M220 180q-35 110 -85 70q-10 -50 85 -70M220 180q-95 -35 -70 -80q55 -15 70 80"/></g><circle cx="220" cy="180" r="22" fill="#f0102a"/><g fill="none" stroke="#f0102a" stroke-width="6"><path d="M125 285q55 -25 85 -105M305 300q-50 -55 -85 -120"/></g>`,
+      tomato: `<g fill="#f5b9dc"><circle cx="150" cy="160" r="33"/><circle cx="300" cy="240" r="37"/><circle cx="270" cy="120" r="22"/></g><g fill="#286b4d"><path d="M150 124l-8 -20l17 13l19 -13l-7 22zM300 199l-8 -20l17 13l19 -13l-7 22zM270 98l-6 -15l14 9l13 -10l-4 17z"/></g><g fill="#f5f1f0"><path d="M138 155q12 -12 24 0q-12 12 -24 0M288 235q12 -12 24 0q-12 12 -24 0"/></g>`,
+      glitch: `<g fill="#080808"><path d="M110 125h95v15h-95zM240 125h115v15H240zM135 175h210v10H135zM105 230h120v18H105zM255 235h90v12h-90zM150 285h180v10H150z"/></g><g fill="#f0102a"><circle cx="225" cy="160" r="13"/><path d="M110 205h55v7h-55zM290 180h45v7h-45z"/></g><g fill="none" stroke="#080808" stroke-width="5"><circle cx="310" cy="285" r="22"/><path d="M120 310l35 -35l25 30"/></g>`,
+      cloud: `<g fill="#f5f1f0"><path d="M110 190q-5 -38 35 -42q20 -60 80 -25q35 -40 65 5q45 0 43 48q-10 30 -55 25H145q-35 0 -35 -11z"/><path d="M170 275q-4 -25 25 -29q15 -40 50 -18q30 -28 53 3q32 0 29 33q-8 20 -40 18H195q-25 0 -25 -7z"/></g><g fill="#f0102a"><circle cx="135" cy="120" r="10"/><circle cx="330" cy="145" r="8"/><path d="M240 95l10 -20l10 20z"/></g>`,
+      party: `<g fill="none" stroke="#f5b9dc" stroke-width="9" stroke-linecap="round"><path d="M110 130l70 40l-55 65l90 40M260 110l-20 70l85 30l-60 75"/></g><g fill="#f0102a"><circle cx="145" cy="260" r="17"/><circle cx="330" cy="130" r="13"/><path d="M280 275l25 -35l25 35z"/></g><g fill="#d7e8ed"><path d="M170 105l12 -24l12 24zM350 235l12 -24l12 24z"/></g>`
+    };
+
+    function shirtSVG(product) {
+      const p = product || products[0];
+      const safeId = `p${p.id}`;
+      return `<svg class="shirt-art" viewBox="0 0 460 430" role="img" aria-label="${p.name} shirt illustration" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="clip-${safeId}"><path d="M164 65L205 43Q230 70 255 43L296 65L385 115L345 195L310 174L315 365Q230 388 145 365L150 174L115 195L75 115Z"/></clipPath>
+          <filter id="shadow-${safeId}" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#111" flood-opacity=".14"/></filter>
+        </defs>
+        <g filter="url(#shadow-${safeId})">
+          <path d="M164 65L205 43Q230 70 255 43L296 65L385 115L345 195L310 174L315 365Q230 388 145 365L150 174L115 195L75 115Z" fill="${p.base}" stroke="#171717" stroke-opacity=".22" stroke-width="3"/>
+          <g clip-path="url(#clip-${safeId})">${patternMarkup[p.pattern] || ""}</g>
+          <path d="M164 65L205 43L230 95L255 43L296 65L260 125L230 95L200 125Z" fill="${p.base}" stroke="#171717" stroke-opacity=".35" stroke-width="3"/>
+          <path d="M205 43L230 95L255 43" fill="none" stroke="#f5f1f0" stroke-opacity=".8" stroke-width="4"/>
+          <path d="M230 95V370" stroke="#171717" stroke-opacity=".25" stroke-width="2"/>
+          <g fill="#f5f1f0" stroke="#171717" stroke-opacity=".25" stroke-width="1">
+            <circle cx="230" cy="145" r="4"/><circle cx="230" cy="190" r="4"/><circle cx="230" cy="235" r="4"/><circle cx="230" cy="280" r="4"/><circle cx="230" cy="325" r="4"/>
+          </g>
+          <path d="M150 174L115 195L75 115L115 94L150 174ZM310 174L345 195L385 115L345 94L310 174Z" fill="${p.base}" stroke="#171717" stroke-opacity=".2" stroke-width="3"/>
+          <path d="M145 365Q230 382 315 365" fill="none" stroke="#171717" stroke-opacity=".25" stroke-width="2"/>
+        </g>
+      </svg>`;
+    }
+
+    const productGrid = document.getElementById("productGrid");
+    const colorFilter = document.getElementById("colorFilter");
+    const printFilter = document.getElementById("printFilter");
+    const sortFilter = document.getElementById("sortFilter");
+    const searchInput = document.getElementById("searchInput");
+    let cart = JSON.parse(localStorage.getItem("oddFormCart") || "[]");
+    let activeProduct = null;
+    let selectedSize = "";
+
+    document.getElementById("heroShirt").src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(shirtSVG(products[2]));
+    document.getElementById("storyShirt").src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(shirtSVG(products[0]));
+    document.getElementById("collectionShirt").src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(shirtSVG(products[1]));
+
+    function productImage(p) {
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(shirtSVG(p));
+    }
+    function renderProducts() {
+      const color = colorFilter.value;
+      const print = printFilter.value;
+      const query = searchInput.value.trim().toLowerCase();
+      let list = products.filter(p =>
+        (!color || p.color === color) &&
+        (!print || p.print === print) &&
+        (!query || `${p.name} ${p.color} ${p.print} ${p.description}`.toLowerCase().includes(query))
+      );
+      if (sortFilter.value === "low") list.sort((a,b) => a.price - b.price);
+      if (sortFilter.value === "high") list.sort((a,b) => b.price - a.price);
+      if (sortFilter.value === "newest") list.sort((a,b) => b.id - a.id);
+      document.getElementById("resultCount").textContent = `${list.length} ${list.length === 1 ? "piece" : "pieces"}`;
+      document.getElementById("noResults").style.display = list.length ? "none" : "block";
+      productGrid.innerHTML = list.map(p => `
+        <article class="product-card">
+          <div class="product-visual" data-open-product="${p.id}" tabindex="0" role="button" aria-label="View ${p.name}">
+            ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
+            <img class="shirt-art" src="${productImage(p)}" alt="${p.name} creative button-up shirt">
+            <button class="quick-add" data-quick-add="${p.id}">Quick view + choose size</button>
+          </div>
+          <div class="product-meta">
+            <div><div class="product-name">${p.name}</div><div class="product-color">${p.color} · ${p.print}</div></div>
+            <div class="product-price">$${p.price}</div>
+          </div>
+        </article>`).join("");
+    }
+    [colorFilter, printFilter, sortFilter].forEach(el => el.addEventListener("change", renderProducts));
+    searchInput.addEventListener("input", renderProducts);
+    document.getElementById("searchJump").addEventListener("click", () => { document.getElementById("shop").scrollIntoView({behavior:"smooth"}); setTimeout(() => searchInput.focus(), 450); });
+
+    function openProduct(id) {
+      activeProduct = products.find(p => p.id === Number(id));
+      if (!activeProduct) return;
+      selectedSize = "";
+      document.getElementById("modalShirt").src = productImage(activeProduct);
+      document.getElementById("modalShirt").alt = `${activeProduct.name} shirt`;
+      document.getElementById("modalCategory").textContent = activeProduct.tag || `${activeProduct.color} / ${activeProduct.print}`;
+      document.getElementById("modalName").textContent = activeProduct.name;
+      document.getElementById("modalPrice").textContent = `$${activeProduct.price}.00`;
+      document.getElementById("modalDescription").textContent = activeProduct.description;
+      document.getElementById("modalAdd").textContent = `Add to bag — $${activeProduct.price}`;
+      document.getElementById("sizeError").textContent = "";
+      document.querySelectorAll("#sizeOptions button").forEach(b => b.classList.remove("selected"));
+      document.getElementById("modalBackdrop").classList.add("open");
+      document.getElementById("productModal").classList.add("open");
+      document.body.classList.add("locked");
+    }
+    function closeProduct() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+      document.getElementById("productModal").classList.remove("open");
+      document.body.classList.remove("locked");
+    }
+    productGrid.addEventListener("click", e => {
+      const quick = e.target.closest("[data-quick-add]");
+      const card = e.target.closest("[data-open-product]");
+      if (quick) { e.stopPropagation(); openProduct(quick.dataset.quickAdd); }
+      else if (card) openProduct(card.dataset.openProduct);
+    });
+    productGrid.addEventListener("keydown", e => {
+      const card = e.target.closest("[data-open-product]");
+      if (card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openProduct(card.dataset.openProduct); }
+    });
+    document.querySelectorAll("#sizeOptions button").forEach(button => {
+      button.addEventListener("click", () => {
+        selectedSize = button.dataset.size;
+        document.querySelectorAll("#sizeOptions button").forEach(b => b.classList.toggle("selected", b === button));
+        document.getElementById("sizeError").textContent = "";
+      });
+    });
+    document.getElementById("closeModal").addEventListener("click", closeProduct);
+    document.getElementById("modalBackdrop").addEventListener("click", closeProduct);
+
+    /* NEW: Promo Modal Logic */
+    function openPromoModal() {
+      document.getElementById("promoBackdrop").classList.add("open");
+      document.getElementById("promoModal").classList.add("open");
+      document.body.classList.add("locked");
+    }
+    function closePromoModal() {
+      document.getElementById("promoBackdrop").classList.remove("open");
+      document.getElementById("promoModal").classList.remove("open");
+      document.body.classList.remove("locked");
+    }
+    document.getElementById("openPromoModal").addEventListener("click", openPromoModal);
+    document.getElementById("closePromoModal").addEventListener("click", closePromoModal);
+    document.getElementById("promoBackdrop").addEventListener("click", closePromoModal);
+
+    document.getElementById("copyPromoCode").addEventListener("click", () => {
+      navigator.clipboard?.writeText("STAYODD15");
+      showToast("Promo code STAYODD15 copied!");
+    });
+    document.getElementById("promoForm").addEventListener("submit", e => {
+      e.preventDefault();
+      closePromoModal();
+      showToast("Welcome to the club! Use code STAYODD15");
+      e.target.reset();
+    });
+
+    // Автоматически показать модалку через 4 сек (один раз за сессию)
+    if (!sessionStorage.getItem("oddPromoShown")) {
+      setTimeout(() => {
+        openPromoModal();
+        sessionStorage.setItem("oddPromoShown", "true");
+      }, 4000);
+    }
+
+    function saveCart() {
+      localStorage.setItem("oddFormCart", JSON.stringify(cart));
+      updateCart();
+    }
+    function addToCart(product, size) {
+      const existing = cart.find(item => item.id === product.id && item.size === size);
+      if (existing) existing.qty += 1;
+      else cart.push({id: product.id, size, qty: 1});
+      saveCart();
+      closeProduct();
+      showToast(`${product.name} added to your bag`);
+    }
+    document.getElementById("modalAdd").addEventListener("click", () => {
+      if (!selectedSize) { document.getElementById("sizeError").textContent = "Please select a size first."; return; }
+      addToCart(activeProduct, selectedSize);
+    });
+    function updateCart() {
+      const totalQty = cart.reduce((sum,item) => sum + item.qty, 0);
+      const total = cart.reduce((sum,item) => sum + products.find(p => p.id === item.id).price * item.qty, 0);
+      document.getElementById("bagCount").textContent = totalQty;
+      document.getElementById("drawerItemCount").textContent = `(${totalQty})`;
+      document.getElementById("cartSubtotal").textContent = `$${total.toFixed(2)}`;
+      const cartItems = document.getElementById("cartItems");
+      if (!cart.length) {
+        cartItems.innerHTML = `<div class="cart-empty"><h3>YOUR BAG IS FEELING A LITTLE EMPTY.</h3><p>Find something unexpected and make it yours.</p><a class="button" href="#shop" id="emptyShopLink">Shop the collection ↗</a></div>`;
+        document.getElementById("cartSummary").style.display = "none";
+      } else {
+        document.getElementById("cartSummary").style.display = "block";
+        cartItems.innerHTML = cart.map(item => {
+          const p = products.find(product => product.id === item.id);
+          return `<div class="cart-item">
+            <div class="cart-thumb"><img class="shirt-art" src="${productImage(p)}" alt=""></div>
+            <div><h4>${p.name}</h4><p>Size: ${item.size} · $${p.price}.00</p>
+              <div class="qty-control"><button data-qty="${p.id}|${item.size}|-1" aria-label="Decrease quantity">−</button><span>${item.qty}</span><button data-qty="${p.id}|${item.size}|1" aria-label="Increase quantity">+</button></div>
+              <button class="remove-item" data-remove="${p.id}|${item.size}">Remove</button>
+            </div>
+            <div class="cart-item-price">$${(p.price * item.qty).toFixed(2)}</div>
+          </div>`;
+        }).join("");
+      }
+    }
+    document.getElementById("cartItems").addEventListener("click", e => {
+      const qty = e.target.closest("[data-qty]");
+      const remove = e.target.closest("[data-remove]");
+      if (qty) {
+        const [id,size,change] = qty.dataset.qty.split("|");
+        const item = cart.find(i => i.id === Number(id) && i.size === size);
+        if (item) { item.qty += Number(change); if (item.qty <= 0) cart = cart.filter(i => i !== item); saveCart(); }
+      }
+      if (remove) {
+        const [id,size] = remove.dataset.remove.split("|");
+        cart = cart.filter(i => !(i.id === Number(id) && i.size === size));
+        saveCart();
+      }
+      if (e.target.closest("#emptyShopLink")) closeCart();
+    });
+    function openCart() {
+      document.getElementById("drawerBackdrop").classList.add("open");
+      document.getElementById("cartDrawer").classList.add("open");
+      document.body.classList.add("locked");
+    }
+    function closeCart() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.body.classList.remove("locked");
+    }
+    document.getElementById("openCart").addEventListener("click", openCart);
+    document.getElementById("closeCart").addEventListener("click", closeCart);
+    document.getElementById("drawerBackdrop").addEventListener("click", closeCart);
+    document.getElementById("checkoutButton").addEventListener("click", () => {
+      showToast("Demo checkout — no payment will be processed");
+    });
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+    document.getElementById("newsletterForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("newsletterEmail");
+      if (!email.checkValidity()) { email.reportValidity(); return; }
+      document.getElementById("formMessage").textContent = "YOU'RE ON THE LIST. KEEP IT ODD.";
+      email.value = "";
+    });
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      document.getElementById("navLinks").classList.toggle("open");
+    });
+    document.querySelectorAll("#navLinks a").forEach(a => a.addEventListener("click", () => document.getElementById("navLinks").classList.remove("open")));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closeProduct(); closeCart(); closePromoModal(); }
+    });
+
+    renderProducts();
+    updateCart();
+  </script>
+</body>
+</html>
