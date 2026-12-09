@@ -11,79 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    /* Базові стилі для нового модального вікна */
-    .info-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 17, 17, 0.65);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      z-index: 998;
-    }
-    .info-modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .info-modal {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -46%) scale(0.96);
-      width: min(500px, calc(100vw - 32px));
-      background: #f5f1f0;
-      color: #171717;
-      border: 2px solid #171717;
-      padding: 28px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 999;
-    }
-    .info-modal.open {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translate(-50%, -50%) scale(1);
-    }
-    .info-modal-close {
-      position: absolute;
-      top: 16px;
-      right: 18px;
-      background: none;
-      border: none;
-      font-size: 28px;
-      line-height: 1;
-      cursor: pointer;
-      color: inherit;
-    }
-    .info-modal h3 {
-      font-family: 'Archivo Black', sans-serif;
-      font-size: 24px;
-      margin: 8px 0 14px;
-      text-transform: uppercase;
-    }
-    .info-modal-body {
-      font-size: 15px;
-      line-height: 1.55;
-    }
-    .info-modal-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 14px;
-      font-size: 14px;
-    }
-    .info-modal-table th,
-    .info-modal-table td {
-      border: 1px solid rgba(23, 23, 23, 0.25);
-      padding: 8px 10px;
-      text-align: left;
-    }
-    .info-modal-table th {
-      background: rgba(23, 23, 23, 0.06);
-      font-weight: 700;
-    }
-  </style>
 </head>
 <body>
   <header class="site-header">
@@ -96,6 +23,7 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
+        <button class="button outline nav-club-btn" id="openPromoModal">Club -15%</button>
         <button class="icon-button menu-toggle" id="menuToggle" aria-label="Open menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h18M3 17h18"/></svg>
         </button>
@@ -120,7 +48,7 @@
             <p>Expressive prints. Unexpected colors. Unordinary silhouettes. Find your next favorite statement piece.</p>
             <a class="button" href="#shop">Explore the collection <span>↗</span></a>
           </div>
-          <svg aria-hidden="true" viewBox="0 0 180 180" style="position:absolute;width:145px;right:-30px;top:38%;opacity:.16" fill="none"><circle cx="90" cy="90" r="78" stroke="white" stroke-width="2"/><circle cx="90" cy="90" r="47" stroke="white" stroke-width="2"/><path d="M25 90h130M90 25v130" stroke="white" stroke-width="2"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 180 180" style="position:absolute;width:145px;right:-30px;top:38%;opacity:.16;pointer-events:none;" fill="none"><circle cx="90" cy="90" r="78" stroke="white" stroke-width="2"/><circle cx="90" cy="90" r="47" stroke="white" stroke-width="2"/><path d="M25 90h130M90 25v130" stroke="white" stroke-width="2"/></svg>
         </div>
         <div class="hero-art">
           <div class="hero-art-label">A LITTLE<br>UNEXPECTED.</div>
@@ -130,4 +58,176 @@
       </div>
     </section>
 
-    <div class="ticker" aria-
+    <div class="ticker" aria-label="Brand statement">
+      <div class="ticker-track">
+        <span>WEAR YOUR IMAGINATION <b>✳</b> NOT MADE TO BLEND IN <b>✳</b> DRESS OUTSIDE THE LINES <b>✳</b> ODD FORM CLUB <b>✳</b></span>
+        <span>WEAR YOUR IMAGINATION <b>✳</b> NOT MADE TO BLEND IN <b>✳</b> DRESS OUTSIDE THE LINES <b>✳</b> ODD FORM CLUB <b>✳</b></span>
+      </div>
+    </div>
+
+    <section class="section products-section page" id="shop">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">The current obsession</span>
+          <h2 class="display">FIND YOUR<br>FORM<span style="color:var(--red)">.</span></h2>
+        </div>
+        <p>One good shirt can change the whole mood. Meet the pieces made to be noticed.</p>
+      </div>
+      <div class="shop-toolbar">
+        <div class="filters">
+          <select class="filter-select" id="colorFilter" aria-label="Filter by color">
+            <option value="">All colors</option>
+            <option value="Red">Red</option><option value="Blue">Blue</option><option value="Pink">Pink</option>
+            <option value="Black">Black</option><option value="Green">Green</option><option value="Lavender">Lavender</option>
+            <option value="Cream">Cream</option>
+          </select>
+          <select class="filter-select" id="printFilter" aria-label="Filter by print">
+            <option value="">All prints</option>
+            <option value="Graphic">Graphic</option><option value="Floral">Floral</option><option value="Abstract">Abstract</option>
+            <option value="Illustration">Illustration</option><option value="Pattern">Pattern</option>
+          </select>
+          <select class="filter-select" id="sortFilter" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="newest">Newest first</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+          <input class="search-input" id="searchInput" type="search" placeholder="Search the collection..." aria-label="Search the collection">
+        </div>
+        <span class="result-count" id="resultCount">10 pieces</span>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="no-results" id="noResults"><strong>NOTHING HERE. YET.</strong>Try another color, print, or search term.</div>
+    </section>
+
+    <section class="page section" id="story">
+      <div class="manifesto">
+        <div class="manifesto-copy">
+          <span class="eyebrow">A note from the odd ones</span>
+          <h2 class="display">CLOTHING IS A FORM OF EXPRESSION.</h2>
+          <p>We believe getting dressed should be an experiment. A little color, an unexpected print, a shape that makes you look twice. We create pieces that make ordinary days feel a little less ordinary.</p>
+          <div class="orbit"></div>
+        </div>
+        <div class="manifesto-art">
+          <img class="shirt-art" id="storyShirt" alt="ODD FORM signature illustrated shirt">
+        </div>
+      </div>
+    </section>
+
+    <section class="page collection">
+      <div class="collection-panel">
+        <div class="collection-image">
+          <img class="shirt-art" id="collectionShirt" alt="Blue printed shirt from the featured collection">
+        </div>
+        <div class="collection-copy">
+          <span class="eyebrow">The art of being different</span>
+          <h2 class="display">PRINTS WITH PERSONALITY.</h2>
+          <p>For the days when plain just won't do. Explore our edit of graphic statements, playful details, and color combinations that refuse to behave.</p>
+          <a href="#shop" class="button">Explore the edit <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page newsletter" id="contact">
+      <div>
+        <span class="eyebrow">Letters from the odd side</span>
+        <h2 class="display">GOOD THINGS<br>COME TO YOU.</h2>
+        <p>Get first access to new drops, limited collections, and unexpected surprises.</p>
+      </div>
+      <div>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Your email address" aria-label="Your email address" required>
+          <button type="submit">Sign me up ↗</button>
+        </form>
+        <div class="form-message" id="formMessage" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="#top">ODD<span>/</span>FORM</a>
+        <p>Independent shirts for wonderfully unordinary people.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-column"><strong>Explore</strong><a href="#shop">Shop all</a><a href="#new">New arrivals</a><a href="#story">Our story</a></div>
+        <div class="footer-column"><strong>Help</strong><a href="#contact">Contact</a><a href="#contact">Shipping & returns</a><a href="#contact">Size guide</a></div>
+        <div class="footer-column"><strong>Follow along</strong><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://tiktok.com" target="_blank" rel="noreferrer">TikTok ↗</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 ODD FORM STUDIO</span><span>Stay odd. Stay original.</span><span>Made for the curious.</span></div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-modal="true" role="dialog">
+    <div class="drawer-head"><h2>YOUR BAG <span id="drawerItemCount">(0)</span></h2><button id="closeCart" aria-label="Close shopping bag">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-summary" id="cartSummary">
+      <div class="subtotal"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+      <div class="shipping-note">Shipping and taxes calculated at checkout.</div>
+      <button class="checkout-button" id="checkoutButton">Continue to checkout ↗</button>
+    </div>
+  </aside>
+
+  <!-- Product Modal -->
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <section class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-label="Product details">
+    <div class="modal-image"><img class="shirt-art" id="modalShirt" alt=""></div>
+    <div class="modal-info">
+      <button class="modal-close" id="closeModal" aria-label="Close product details">×</button>
+      <span class="eyebrow" id="modalCategory">New arrival</span>
+      <h2 id="modalName">PRODUCT NAME</h2>
+      <div class="modal-price" id="modalPrice">$88</div>
+      <p class="modal-description" id="modalDescription"></p>
+      <span class="option-label">Select your size</span>
+      <div class="size-options" id="sizeOptions">
+        <button type="button" data-size="XS">XS</button><button type="button" data-size="S">S</button>
+        <button type="button" data-size="M">M</button><button type="button" data-size="L">L</button><button type="button" data-size="XL">XL</button>
+      </div>
+      <div class="size-error" id="sizeError" aria-live="polite"></div>
+      <button class="modal-add" id="modalAdd">Add to bag — $88</button>
+      <div class="modal-details">Relaxed unisex fit · 100% cotton poplin · Designed to stand out.<br>Machine wash cold. Hang to dry.</div>
+    </div>
+  </section>
+
+  <!-- NEW: Promo / Club Modal Window -->
+  <div class="modal-backdrop" id="promoBackdrop"></div>
+  <section class="promo-modal" id="promoModal" role="dialog" aria-modal="true" aria-label="Join ODD FORM Club">
+    <button class="modal-close" id="closePromoModal" aria-label="Close promo window">×</button>
+    <div class="promo-badge">ODD FORM CLUB ✳</div>
+    <h2 class="display">DON'T BLEND IN.<br>GET <span style="color:var(--red)">15% OFF</span>.</h2>
+    <p>Unlock secret drops, early access to limited shirts, and 15% off your very first statement piece.</p>
+    <div class="promo-code-box" id="copyPromoCode" title="Click to copy">
+      <span>CODE: <strong>STAYODD15</strong></span>
+      <small>COPY</small>
+    </div>
+    <form class="promo-form" id="promoForm">
+      <input type="email" id="promoEmail" placeholder="Enter your email..." required>
+      <button type="submit" class="button">Claim 15% Off ↗</button>
+    </form>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Added to your bag</div>
+
+  <script>
+    const products = [
+      {id:1,name:"Cherry Static",price:88,color:"Red",print:"Illustration",tag:"Bestseller",base:"#f0102a",pattern:"cherry",description:"A little sweet, a little chaotic. Cherry Static brings playful cherry illustrations to a crisp everyday silhouette."},
+      {id:2,name:"Blue Noise",price:94,color:"Blue",print:"Abstract",tag:"New drop",base:"#2454d7",pattern:"waves",description:"A cobalt statement with fluid, hand-drawn lines. Made for people who never turn the volume down."},
+      {id:3,name:"Pink Orbit",price:82,color:"Pink",print:"Graphic",tag:"Limited",base:"#f5b9dc",pattern:"orbit",description:"Soft pink meets bold red geometry. A playful graphic piece that knows how to take up space."},
+      {id:4,name:"Checkmate",price:78,color:"Black",print:"Pattern",tag:"",base:"#171717",pattern:"checker",description:"A graphic black-and-cream check with an offbeat rhythm. Classic pattern, slightly rearranged."},
+      {id:5,name:"Garden Error",price:110,color:"Green",print:"Floral",tag:"Limited",base:"#286b4d",pattern:"garden",description:"A strange little garden in full bloom. Oversized botanical shapes give this shirt its own universe."},
+      {id:6,name:"Liquid Bloom",price:98,color:"Lavender",print:"Floral",tag:"New drop",base:"#b9a0df",pattern:"bloom",description:"Fluid flowers and dreamy lavender tones. An easy statement for days that need a little softness."},
+      {id:7,name:"Tomato Club",price:86,color:"Red",print:"Illustration",tag:"",base:"#e72b22",pattern:"tomato",description:"The dress code is fun. Tomato Club serves a punchy red palette with playful illustrated details."},
+      {id:8,name:"Sunday Glitch",price:92,color:"Cream",print:"Graphic",tag:"",base:"#eee5d5",pattern:"glitch",description:"A quiet base with a loud point of view. Experimental symbols make this one anything but basic."},
+      {id:9,name:"Cloud Theory",price:84,color:"Blue",print:"Illustration",tag:"",base:"#a9d2e4",pattern:"cloud",description:"A little daydream you can wear. Soft blue, floating shapes, and an easy relaxed fit."},
+      {id:10,name:"After Party",price:120,color:"Black",print:"Abstract",tag:"Limited",base:"#22212d",pattern:"party",description:"For the last one on the dance floor. A dark base with vivid, expressive marks and a little late-night energy."}
+    ];
+
+    const patternMarkup = {
+      cherry: `<g fill="#f9d9e9"><circle cx="142" cy="154" r="12"/><circle cx="205" cy="220" r="10"/><circle cx="290" cy="155" r="12"/><circle cx="350" cy="240" r="10"/></g><g fill="none" stroke="#f9d9e9" stroke-width="5" stroke-linecap="round"><path d="M142 154q25 -48 44 -45q-2 28 19 42M290 155q20 -40 42 -39q-3 26 18 38"/></g><g fill="#f9d9e9"><path d="M178 105q-22 -25 -34 -3q14 19 34 3M335 116q-5 -28 21 -25q7 20 -21 25"/></g>`,
+      waves: `<g fill="none" stroke="#f5b9dc" stroke-width="10" stroke-linecap="round"><path d="M85 130q45 -55 90 0t90 0t90 0"/><path d="M75 205q45 -55 90 0t90 0t90 0"/><path d="M85 280q45 -55 90 0t9
